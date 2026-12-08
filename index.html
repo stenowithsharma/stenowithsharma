@@ -15,7 +15,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}.top{background:var(--n
 <header class="top">
  <nav class="nav">
   <div class="brand"><span class="logo">✍</span> Stenowithsharma</div>
-  <div class="navlinks"><a href="#courses" data-en="Courses" data-hi="कोर्स">Courses</a><a href="#practice" data-en="Practice" data-hi="अभ्यास">Practice</a><a href="#membership" data-en="Membership" data-hi="सदस्यता">Membership</a><button class="lang" id="langBtn">हिन्दी</button><button class="btn light" onclick="notify('Student sign-in will be connected in the full launch.')">Log in</button></div>
+  <div class="navlinks"><a href="#courses" data-en="Courses" data-hi="कोर्स">Courses</a><a href="#practice" data-en="Practice" data-hi="अभ्यास">Practice</a><a href="#membership" data-en="Membership" data-hi="सदस्यता">Membership</a><button class="lang" id="langBtn">हिन्दी</button><button class="btn light" onclick="openAuth()">Log in</button></div>
  </nav>
  <div class="wrap hero">
   <div><div class="eyebrow" data-en="Your stenography practice partner" data-hi="आपका स्टेनोग्राफी अभ्यास साथी">Your stenography practice partner</div>
@@ -42,11 +42,118 @@ button,input,textarea{font:inherit}button{cursor:pointer}.top{background:var(--n
  </div></section>
 </main>
 <footer class="footer"><div class="wrap footer-row"><div><strong>Stenowithsharma</strong><br><small>Learn · Practise · Progress</small></div><small>© 2026 Stenowithsharma. All rights reserved.</small></div></footer>
-<div class="toast" id="toast"></div>
+<div id="authModal" style="display:none;position:fixed;inset:0;background:#0009;z-index:20;place-items:center;padding:20px">
+  <div style="background:white;padding:25px;border-radius:18px;width:100%;max-width:400px">
+    <h2 id="authTitle">Student Login</h2>
+    <input id="studentName" placeholder="Your name" style="display:none;width:100%;padding:12px;margin:8px 0">
+    <input id="studentEmail" type="email" placeholder="Email address" style="width:100%;padding:12px;margin:8px 0">
+    <input id="studentPassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0">
+    <p id="authMessage"></p>
+    <button class="btn" id="authAction" style="width:100%">Log in</button>
+    <p><a href="#" id="toggleAuth">Create an account</a></p>
+    <p><a href="#" id="resetPassword">Forgot password?</a></p>
+    <button class="btn outline" onclick="closeAuth()">Close</button>
+  </div>
+</div>
+ <div class="toast" id="toast"></div>
 <script>
 let hindi=false;const langBtn=document.getElementById('langBtn');
 langBtn.addEventListener('click',()=>{hindi=!hindi;document.documentElement.lang=hindi?'hi':'en';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=hindi?el.dataset.hi:el.dataset.en);langBtn.textContent=hindi?'English':'हिन्दी';});
 function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3200)}
 document.getElementById('answer').addEventListener('input',e=>{const s=e.target.value.trim();document.getElementById('words').textContent=s?s.split(/\s+/).length:0});
 </script>
+ <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  updateProfile,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC8UleWBjZnU0uLMOljrSY5Cv7ynXC5a5E",
+  authDomain: "stenowithsharma.firebaseapp.com",
+  projectId: "stenowithsharma",
+  storageBucket: "stenowithsharma.firebasestorage.app",
+  messagingSenderId: "87483166711",
+  appId: "1:87483166711:web:06647818596df9c79388f2",
+  measurementId: "G-0LYXD8DNT5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+let registering = false;
+
+window.openAuth = () => {
+  document.getElementById("authModal").style.display = "grid";
+};
+
+window.closeAuth = () => {
+  document.getElementById("authModal").style.display = "none";
+};
+
+document.getElementById("toggleAuth").onclick = e => {
+  e.preventDefault();
+  registering = !registering;
+  document.getElementById("authTitle").textContent = registering ? "Create Student Account" : "Student Login";
+  document.getElementById("studentName").style.display = registering ? "block" : "none";
+  document.getElementById("authAction").textContent = registering ? "Register" : "Log in";
+  document.getElementById("toggleAuth").textContent = registering ? "Already have an account? Log in" : "Create an account";
+};
+
+document.getElementById("authAction").onclick = async () => {
+  const email = document.getElementById("studentEmail").value.trim();
+  const password = document.getElementById("studentPassword").value;
+  const name = document.getElementById("studentName").value.trim();
+  const message = document.getElementById("authMessage");
+
+  try {
+    if (registering) {
+      if (!name) throw new Error("Please enter your name.");
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(result.user, { displayName: name });
+      message.textContent = "Account created successfully!";
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+      message.textContent = "Login successful!";
+    }
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById("resetPassword").onclick = async e => {
+  e.preventDefault();
+  const email = document.getElementById("studentEmail").value.trim();
+  if (!email) {
+    document.getElementById("authMessage").textContent = "Enter your email first.";
+    return;
+  }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    document.getElementById("authMessage").textContent = "Password reset email sent.";
+  } catch (error) {
+    document.getElementById("authMessage").textContent = error.message;
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  const button = document.querySelector(".navlinks .btn.light");
+  if (user) {
+    button.textContent = "Log out";
+    button.onclick = async () => {
+      await signOut(auth);
+      location.reload();
+    };
+  } else {
+    button.textContent = "Log in";
+    button.onclick = window.openAuth;
+  }
+});
+ </script>
 </body></html>
