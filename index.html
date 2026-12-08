@@ -2,441 +2,629 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stenowithsharma | Stenography Learning</title>
 <style>
-:root{--navy:#101d35;--blue:#2563eb;--sky:#eaf2ff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:#f8fafc;line-height:1.6}
-a{text-decoration:none;color:var(--blue)}
-button,.btn{border:0;border-radius:9px;padding:12px 18px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;display:inline-block}
-button:hover,.btn:hover{opacity:.9}
-header{background:var(--navy);padding:14px 5%;color:white;position:sticky;top:0;z-index:5}
-.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.brand{font-size:21px;font-weight:bold;color:white}
-.navlinks{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
-.navlinks a{color:white;font-size:14px}
-.light{background:white;color:var(--navy)}
-.outline{background:transparent;color:var(--blue);border:1px solid var(--blue)}
-.wrap{max-width:1100px;margin:auto;padding:0 20px}
-.hero{background:linear-gradient(130deg,#101d35,#1d4ed8);color:white;text-align:center;padding:75px 20px}
-.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.2;margin:0 0 15px}
-.hero p{max-width:650px;margin:0 auto 25px;color:#e0eaff}
-.section{padding:55px 0}
-.white{background:white}
-h2{text-align:center;font-size:30px;margin:0 0 12px}
-.sub{text-align:center;color:var(--muted);margin:0 auto 30px;max-width:700px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:white;padding:24px;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #0f172a0a}
-.card h3{margin:8px 0}
-.course-icon{font-size:34px}
-.price{text-align:center;font-size:38px;font-weight:bold;color:var(--blue)}
-.center{text-align:center}
-.notice{background:var(--sky);border:1px solid #cfe0ff;border-radius:12px;padding:15px;margin:15px 0}
-.dashboard{display:none}
-.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;margin:6px 0 14px}
-textarea{min-height:100px}
-label{font-weight:bold;font-size:14px}
-.course-item{padding:16px;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:white}
-.course-item audio{width:100%;margin-top:10px}
-.status{font-size:14px;color:var(--muted)}
-.error{color:#b91c1c}
-.success{color:#15803d}
-.modal{display:none;position:fixed;inset:0;background:#0f172acc;z-index:20;place-items:center;padding:18px}
-.modal-box{background:white;width:min(440px,100%);padding:25px;border-radius:16px;max-height:90vh;overflow:auto}
-.modal-top{display:flex;justify-content:space-between;align-items:center}
-.close{background:#e2e8f0;color:var(--ink);padding:7px 12px}
-.small{font-size:13px;color:var(--muted)}
-footer{background:var(--navy);color:#dbeafe;text-align:center;padding:25px}
-hr{border:0;border-top:1px solid var(--line);margin:20px 0}
-@media(max-width:600px){.nav{justify-content:center}.navlinks{justify-content:center}.hero{padding:55px 18px}}
+:root {
+  --navy:#101d35;
+  --blue:#2563eb;
+  --sky:#eaf2ff;
+  --ink:#17233b;
+  --muted:#64748b;
+  --line:#dce5f2;
+  --white:#fff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f5f8ff;
+  color:var(--ink);
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+header h2 { margin:0; }
+nav { display:flex; gap:10px; flex-wrap:wrap; }
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+button {
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  color:white;
+  padding:12px 17px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover { opacity:.9; }
+button.secondary {
+  background:#e7efff;
+  color:#1744a0;
+}
+button.danger { background:#b42318; }
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:25px 16px 60px;
+}
+.hero {
+  background:linear-gradient(135deg,#101d35,#2563eb);
+  color:white;
+  border-radius:18px;
+  padding:45px 25px;
+  text-align:center;
+}
+.hero h1 { font-size:clamp(28px,5vw,45px); }
+.hero p { line-height:1.7; }
+.section { margin-top:30px; }
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  margin:15px 0;
+  box-shadow:0 4px 15px #17233b0a;
+}
+h2,h3 { color:var(--navy); }
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  margin:7px 0 14px;
+  font:inherit;
+  background:white;
+}
+textarea { min-height:130px; resize:vertical; }
+label { font-weight:bold; font-size:14px; }
+.hidden { display:none !important; }
+.muted { color:var(--muted); }
+.status { margin:12px 0; font-size:14px; }
+.passage-box {
+  background:var(--sky);
+  padding:14px;
+  border-radius:10px;
+  line-height:1.7;
+}
+.modal {
+  position:fixed;
+  inset:0;
+  background:#0009;
+  display:none;
+  place-items:center;
+  padding:15px;
+  z-index:10;
+}
+.modal-box {
+  width:min(440px,100%);
+  background:white;
+  border-radius:15px;
+  padding:22px;
+  max-height:90vh;
+  overflow:auto;
+}
+.actions { display:flex; gap:8px; flex-wrap:wrap; }
+.actions button { flex:1; }
+.stat {
+  background:var(--sky);
+  border-radius:10px;
+  padding:15px;
+  margin:12px 0;
+}
+footer {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:22px;
+}
+hr { border:0; border-top:1px solid var(--line); }
+@media(max-width:600px) {
+  header { align-items:flex-start; }
+  nav { width:100%; }
+  .hero { padding:30px 17px; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="nav">
-<a class="brand" href="#">Stenowithsharma</a>
-<nav class="navlinks">
-<a href="#courses">Courses</a>
-<a href="#practice">Practice</a>
-<a href="#membership">Membership</a>
-<a href="#studentDashboard" id="studentNav" style="display:none">My Dashboard</a>
-<button class="light" id="authButton">Log in</button>
-</nav>
-</div>
+  <h2>Stenowithsharma</h2>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#practice">Practice</a>
+    <a href="#membership">Membership</a>
+    <button id="authButton" onclick="openAuth()">Login / Register</button>
+    <button id="logoutButton" class="secondary hidden" onclick="logout()">Logout</button>
+  </nav>
 </header>
 
-<section class="hero">
-<div class="wrap">
-<h1>Learn Stenography with Confidence</h1>
-<p>Improve your shorthand skills with structured lessons, English dictation practice and learning materials.</p>
-<a href="#courses" class="btn">Explore Courses</a>
-</div>
-</section>
-
 <main>
-<section class="section" id="courses">
-<div class="wrap">
-<h2>Our Courses</h2>
-<p class="sub">Build your stenography skills step by step.</p>
-<div class="grid">
-<article class="card"><div class="course-icon">✍️</div><h3>Shorthand Basics</h3><p>Learn the foundations of stenography.</p></article>
-<article class="card"><div class="course-icon">🎧</div><h3>English Dictation</h3><p>Practise listening and transcription in English.</p></article>
-<article class="card"><div class="course-icon">📈</div><h3>Speed Development</h3><p>Work towards better accuracy and speed.</p></article>
-</div>
-</div>
+
+<section class="hero" id="home">
+  <h1>Learn Stenography With Confidence</h1>
+  <p>Improve your shorthand, typing speed and transcription accuracy.</p>
+  <button onclick="openAuth()">Get Started</button>
 </section>
 
-<section class="section white" id="practice">
-<div class="wrap">
-<h2>Dictation Practice</h2>
-<p class="sub">Log in to access your learning dashboard and available practice materials.</p>
-<div class="card center">
-<h3>English Dictation Workspace</h3>
-<p>Practise your English dictation skills with course materials.</p>
-<button id="practiceLogin">Student Login</button>
-</div>
-</div>
+<section class="section" id="courses">
+  <h2>Our Courses</h2>
+  <div class="card">
+    <h3>English Stenography</h3>
+    <p>Learn shorthand and improve your transcription skills.</p>
+  </div>
+  <div class="card">
+    <h3>Typing Practice</h3>
+    <p>Build speed and accuracy through regular practice.</p>
+  </div>
 </section>
 
 <section class="section" id="membership">
-<div class="wrap">
-<h2>Membership</h2>
-<p class="sub">Planned access to the Stenowithsharma learning programme.</p>
-<div class="card center" style="max-width:450px;margin:auto">
-<h3>Monthly Membership</h3>
-<div class="price">₹200<span style="font-size:16px">/month</span></div>
-<p>Planned access to dictation lessons and learning materials.</p>
-<div class="notice">Demo notice: online payment and paid-course protection are not active yet.</div>
-<button id="registerButton">Create Student Account</button>
-</div>
-</div>
+  <h2>Membership</h2>
+  <div class="card">
+    <h3>Monthly Membership</h3>
+    <p>Planned membership price: ₹200/month.</p>
+    <p class="muted">Online payment activation is not available yet.</p>
+  </div>
 </section>
 
-<section class="section white dashboard" id="studentDashboard">
-<div class="wrap">
-<div class="panel-title">
-<div><h2 style="text-align:left">Student Dashboard</h2><p>Welcome, <strong id="dashboardName">Student</strong>!</p></div>
-<button class="outline" id="studentLogout">Log out</button>
-</div>
-<div class="notice">Welcome to your Stenowithsharma learning space.</div>
-<div class="grid">
-<article class="card"><div class="course-icon">📚</div><h3>My Courses</h3><p>View available learning courses.</p></article>
-<article class="card"><div class="course-icon">🎧</div><h3>Dictation Practice</h3><p>Practise with available English dictations.</p></article>
-<article class="card"><div class="course-icon">📊</div><h3>My Progress</h3><p>Saved progress tracking will be added when connected.</p></article>
-</div>
-<div class="section">
-<h2>My Learning Materials</h2>
-<div id="courseList"><div class="notice">Loading course materials...</div></div>
-</div>
-</div>
+<section class="section hidden" id="studentDashboard">
+  <h2>My Dashboard</h2>
+  <div class="card">
+    <h3>Welcome, <span id="studentName">Student</span>!</h3>
+    <p>Choose a dictation and practise your transcription.</p>
+    <button onclick="loadDictations()">Refresh Dictations</button>
+    <div id="dictationList" class="status">Loading dictations...</div>
+  </div>
+
+  <div class="card hidden" id="practiceCard">
+    <h3 id="practiceTitle">Dictation Practice</h3>
+    <p class="muted">Listen to the passage and type what you hear.</p>
+    <div class="actions">
+      <button onclick="playDictation()">▶ Play Dictation</button>
+      <button class="secondary" onclick="stopDictation()">Stop</button>
+    </div>
+    <p class="muted">The passage is read aloud by your browser.</p>
+    <label for="studentAnswer">Your transcription</label>
+    <textarea id="studentAnswer" placeholder="Type your transcription here..."></textarea>
+    <button onclick="checkAccuracy()">Check My Accuracy</button>
+    <div id="result" class="stat hidden"></div>
+  </div>
 </section>
 
-<section class="section dashboard" id="adminDashboard">
-<div class="wrap">
-<div class="panel-title">
-<div><h2 style="text-align:left">Admin Dashboard</h2><p>Manage your learning platform.</p></div>
-<button class="outline" id="adminLogout">Log out</button>
-</div>
-<div class="notice">Administrator area. Access depends on an authorised Firebase admin record and security rules.</div>
-<div class="grid">
-<article class="card"><div class="course-icon">🎧</div><h3>Dictation Audio</h3><p>Upload English dictation audio.</p></article>
-<article class="card"><div class="course-icon">📄</div><h3>Study Materials</h3><p>Upload PDF learning materials.</p></article>
-<article class="card"><div class="course-icon">👨‍🎓</div><h3>Student Management</h3><p>Student management tools will be connected to the database.</p></article>
-</div>
+<section class="section hidden" id="adminDashboard">
+  <h2>Admin Dashboard</h2>
 
-<div class="card" style="margin-top:22px">
-<h3>Upload Course Material</h3>
-<p class="small">Requires Firebase Firestore, Storage and security rules.</p>
-<form id="uploadForm">
-<label for="courseTitle">Material title</label>
-<input id="courseTitle" required placeholder="Example: English Dictation 01">
-<label for="courseDescription">Description</label>
-<textarea id="courseDescription" placeholder="Describe this material"></textarea>
-<label for="audioFile">Dictation audio</label>
-<input id="audioFile" type="file" accept="audio/*" required>
-<label for="pdfFile">PDF material (optional)</label>
-<input id="pdfFile" type="file" accept="application/pdf">
-<label for="answerText">Transcript / answer key</label>
-<textarea id="answerText" placeholder="Enter the correct transcript"></textarea>
-<button type="submit" id="uploadButton">Upload Material</button>
-<p id="uploadStatus" class="status"></p>
-</form>
-</div>
-<div class="card" style="margin-top:22px">
-<h3>Published Materials</h3>
-<div id="adminCourseList">No materials loaded yet.</div>
-</div>
-</div>
+  <div class="card">
+    <h3>Add New Dictation</h3>
+    <p class="muted">Create a dictation using text. Audio uploads are not required.</p>
+
+    <label for="newTitle">Dictation Title</label>
+    <input id="newTitle" placeholder="Example: English Dictation 2">
+
+    <label for="newPassage">Dictation Passage</label>
+    <textarea id="newPassage" placeholder="Enter the complete dictation passage"></textarea>
+
+    <label for="newLanguage">Language</label>
+    <select id="newLanguage">
+      <option value="English">English</option>
+    </select>
+
+    <button onclick="addDictation()">Publish Dictation</button>
+    <div id="adminMessage" class="status"></div>
+  </div>
+
+  <div class="card">
+    <h3>Existing Dictations</h3>
+    <button onclick="loadAdminDictations()">Refresh List</button>
+    <div id="adminDictationList" class="status"></div>
+  </div>
 </section>
+
 </main>
 
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <div class="actions">
+      <h2 style="flex:1">Account</h2>
+      <button class="secondary" onclick="closeAuth()">Close</button>
+    </div>
+
+    <div class="actions">
+      <button onclick="setAuthMode('login')">Login</button>
+      <button class="secondary" onclick="setAuthMode('register')">Register</button>
+    </div>
+
+    <div id="nameGroup" class="hidden">
+      <label for="authName">Your Name</label>
+      <input id="authName" placeholder="Enter your name">
+    </div>
+
+    <label for="authEmail">Email Address</label>
+    <input id="authEmail" type="email" placeholder="Enter your email">
+
+    <label for="authPassword">Password</label>
+    <input id="authPassword" type="password" placeholder="Enter your password">
+
+    <button id="authSubmit" onclick="submitAuth()" style="width:100%">Login</button>
+    <button class="secondary" onclick="resetPassword()" style="width:100%;margin-top:10px">Forgot Password?</button>
+    <div id="authMessage" class="status"></div>
+  </div>
+</div>
+
 <footer>
-<strong>Stenowithsharma</strong>
-<p>Learn. Practise. Improve.</p>
-<p class="small">© 2026 Stenowithsharma</p>
+  <p>© 2026 Stenowithsharma. All rights reserved.</p>
+  <p>Learn. Practise. Improve.</p>
 </footer>
 
-<div class="modal" id="authModal">
-<div class="modal-box">
-<div class="modal-top">
-<h2 id="authTitle" style="text-align:left">Student Login</h2>
-<button class="close" id="closeAuth">✕</button>
-</div>
-<form id="authForm">
-<div id="nameField" style="display:none">
-<label for="studentName">Full name</label>
-<input id="studentName" placeholder="Enter your name">
-</div>
-<label for="studentEmail">Email address</label>
-<input id="studentEmail" type="email" required placeholder="Enter your email">
-<label for="studentPassword">Password</label>
-<input id="studentPassword" type="password" required minlength="6" placeholder="Enter your password">
-<button type="submit" id="authAction" style="width:100%">Log in</button>
-<p id="authMessage" class="status" aria-live="polite"></p>
-</form>
-<hr>
-<p class="center"><a href="#" id="toggleAuth">Create a student account</a></p>
-<p class="center small"><a href="#" id="resetPassword">Forgot password?</a></p>
-</div>
-</div>
-
-<!-- This ordinary script controls the popup independently of Firebase. -->
 <script>
 const modal = document.getElementById("authModal");
-function openAuth(){modal.style.display="grid";}
-function closeAuth(){modal.style.display="none";}
-document.getElementById("authButton").addEventListener("click",openAuth);
-document.getElementById("practiceLogin").addEventListener("click",openAuth);
-document.getElementById("registerButton").addEventListener("click",openAuth);
-document.getElementById("closeAuth").addEventListener("click",closeAuth);
-modal.addEventListener("click",function(event){
-  if(event.target===modal) closeAuth();
+let authMode = "login";
+
+function openAuth() {
+  modal.style.display = "grid";
+}
+function closeAuth() {
+  modal.style.display = "none";
+}
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("nameGroup").classList.toggle("hidden",mode !== "register");
+  document.getElementById("authSubmit").textContent =
+    mode === "register" ? "Create Account" : "Login";
+  document.getElementById("authMessage").textContent = "";
+}
+modal.addEventListener("click",function(e) {
+  if(e.target === modal) closeAuth();
 });
 </script>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-import {
- getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
- sendPasswordResetEmail,updateProfile,signOut,onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import {
- getFirestore,doc,getDoc,setDoc,collection,getDocs,addDoc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyC8UleWBjZnU0uLMOljrSY5Cv7ynXC5a5E",
- authDomain:"stenowithsharma.firebaseapp.com",
- projectId:"stenowithsharma",
- storageBucket:"stenowithsharma.firebasestorage.app",
- messagingSenderId:"87483166711",
- appId:"1:87483166711:web:06647818596df9c79388f2",
- measurementId:"G-0LYXD8DNT5"
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  updateProfile,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  collection,
+  getDocs,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC8UleWBjZnU0uLMOljrSY5Cv7ynXC5a5E",
+  authDomain: "stenowithsharma.firebaseapp.com",
+  projectId: "stenowithsharma",
+  storageBucket: "stenowithsharma.firebasestorage.app",
+  messagingSenderId: "87483166711",
+  appId: "1:87483166711:web:06647818596df9c79388f2",
+  measurementId: "G-0LYXD8DNT5"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const storage=getStorage(app);
-const $=id=>document.getElementById(id);
-let registering=false;
-let currentUser=null;
-let isAdmin=false;
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-$("toggleAuth").addEventListener("click",event=>{
- event.preventDefault();
- registering=!registering;
- $("authTitle").textContent=registering?"Create Student Account":"Student Login";
- $("nameField").style.display=registering?"block":"none";
- $("studentName").required=registering;
- $("authAction").textContent=registering?"Register":"Log in";
- $("toggleAuth").textContent=registering?"Already have an account? Log in":"Create a student account";
- $("authMessage").textContent="";
-});
+let currentPassage = "";
+let currentDictationId = "";
 
-$("authForm").addEventListener("submit",async event=>{
- event.preventDefault();
- const email=$("studentEmail").value.trim();
- const password=$("studentPassword").value;
- const name=$("studentName").value.trim();
- $("authAction").disabled=true;
- $("authMessage").textContent="Please wait...";
- try{
-  if(registering){
-   if(!name) throw new Error("Please enter your name.");
-   const result=await createUserWithEmailAndPassword(auth,email,password);
-   await updateProfile(result.user,{displayName:name});
-   await setDoc(doc(db,"users",result.user.uid),{
-    name,email,createdAt:serverTimestamp()
-   });
-   $("authMessage").textContent="Account created successfully!";
-  }else{
-   await signInWithEmailAndPassword(auth,email,password);
-   $("authMessage").textContent="Login successful!";
+function message(id,text) {
+  document.getElementById(id).textContent = text;
+}
+
+window.submitAuth = async function() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const name = document.getElementById("authName").value.trim();
+
+  if(!email || !password) {
+    message("authMessage","Please enter your email and password.");
+    return;
   }
- }catch(error){
-  $("authMessage").textContent=error.message;
-  $("authMessage").className="status error";
- }finally{
-  $("authAction").disabled=false;
- }
-});
 
-$("resetPassword").addEventListener("click",async event=>{
- event.preventDefault();
- const email=$("studentEmail").value.trim();
- if(!email){$("authMessage").textContent="Enter your email first.";return;}
- try{
-  await sendPasswordResetEmail(auth,email);
-  $("authMessage").textContent="Password reset email sent.";
- }catch(error){$("authMessage").textContent=error.message;}
-});
+  try {
+    message("authMessage","Please wait...");
 
-async function logout(){
- try{await signOut(auth);}catch(error){alert(error.message);}
-}
-$("studentLogout").addEventListener("click",logout);
-$("adminLogout").addEventListener("click",logout);
+    if(authMode === "register") {
+      if(!name) {
+        message("authMessage","Please enter your name.");
+        return;
+      }
 
-function hideDashboards(){
- $("studentDashboard").style.display="none";
- $("adminDashboard").style.display="none";
- $("studentNav").style.display="none";
-}
+      const result = await createUserWithEmailAndPassword(auth,email,password);
+      await updateProfile(result.user,{displayName:name});
 
-async function checkAdmin(user){
- try{
-  const result=await getDoc(doc(db,"admins",user.uid));
-  return result.exists()&&result.data().enabled===true;
- }catch(error){
-  console.error("Admin check:",error);
-  return false;
- }
-}
+      await addDoc(collection(db,"students"),{
+        uid:result.user.uid,
+        name:name,
+        email:email,
+        createdAt:serverTimestamp()
+      });
 
-async function loadCourses(){
- try{
-  const snapshot=await getDocs(collection(db,"courses"));
-  const container=$("courseList");
-  container.replaceChildren();
-  let count=0;
-  snapshot.forEach(courseDoc=>{
-   const course=courseDoc.data();
-   if(course.published!==true)return;
-   count++;
-   const item=document.createElement("div");
-   item.className="course-item";
-   const title=document.createElement("h3");
-   title.textContent=course.title||"Course material";
-   const description=document.createElement("p");
-   description.textContent=course.description||"";
-   item.append(title,description);
-   if(course.audioURL){
-    const audio=document.createElement("audio");
-    audio.controls=true;
-    audio.src=course.audioURL;
-    item.append(audio);
-   }
-   if(course.pdfURL){
-    const link=document.createElement("a");
-    link.href=course.pdfURL;
-    link.target="_blank";
-    link.rel="noopener";
-    link.textContent="Open PDF";
-    item.append(link);
-   }
-   container.append(item);
-  });
-  if(!count)container.textContent="No published materials yet.";
- }catch(error){
-  $("courseList").textContent="Materials could not load. Firebase setup may be incomplete.";
-  console.error(error);
- }
-}
+    } else {
+      await signInWithEmailAndPassword(auth,email,password);
+    }
 
-async function loadAdminCourses(){
- try{
-  const snapshot=await getDocs(collection(db,"courses"));
-  const container=$("adminCourseList");
-  container.replaceChildren();
-  if(snapshot.empty){container.textContent="No materials uploaded yet.";return;}
-  snapshot.forEach(courseDoc=>{
-   const item=document.createElement("div");
-   item.className="course-item";
-   const title=document.createElement("strong");
-   title.textContent=courseDoc.data().title||"Untitled material";
-   item.append(title);
-   container.append(item);
-  });
- }catch(error){
-  $("adminCourseList").textContent="Could not load materials. Check Firebase setup.";
- }
-}
+    message("authMessage","Success!");
+    closeAuth();
 
-$("uploadForm").addEventListener("submit",async event=>{
- event.preventDefault();
- if(!currentUser||!isAdmin){
-  $("uploadStatus").textContent="Administrator access required.";
-  return;
- }
- const title=$("courseTitle").value.trim();
- const audioFile=$("audioFile").files[0];
- const pdfFile=$("pdfFile").files[0];
- if(!title||!audioFile)return;
- $("uploadButton").disabled=true;
- $("uploadStatus").textContent="Uploading...";
- try{
-  const clean=name=>name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const audioRef=ref(storage,"course-audio/"+Date.now()+"_"+clean(audioFile.name));
-  await uploadBytes(audioRef,audioFile);
-  const audioURL=await getDownloadURL(audioRef);
-  let pdfURL="";
-  if(pdfFile){
-   const pdfRef=ref(storage,"course-pdfs/"+Date.now()+"_"+clean(pdfFile.name));
-   await uploadBytes(pdfRef,pdfFile);
-   pdfURL=await getDownloadURL(pdfRef);
+  } catch(error) {
+    message("authMessage",error.message);
   }
-  await addDoc(collection(db,"courses"),{
-   title,
-   description:$("courseDescription").value.trim(),
-   audioURL,pdfURL,published:true,
-   createdAt:serverTimestamp(),createdBy:currentUser.uid
-  });
-  $("uploadStatus").textContent="Upload successful.";
-  $("uploadStatus").className="status success";
-  $("uploadForm").reset();
-  await loadAdminCourses();
- }catch(error){
-  $("uploadStatus").textContent="Upload failed: "+error.message;
-  $("uploadStatus").className="status error";
- }finally{$("uploadButton").disabled=false;}
+};
+
+window.resetPassword = async function() {
+  const email = document.getElementById("authEmail").value.trim();
+
+  if(!email) {
+    message("authMessage","Enter your email address first.");
+    return;
+  }
+
+  try {
+    await sendPasswordResetEmail(auth,email);
+    message("authMessage","Password reset email sent. Check your inbox.");
+  } catch(error) {
+    message("authMessage",error.message);
+  }
+};
+
+window.logout = async function() {
+  speechSynthesis.cancel();
+  await signOut(auth);
+};
+
+onAuthStateChanged(auth,async(user) => {
+  const student = document.getElementById("studentDashboard");
+  const admin = document.getElementById("adminDashboard");
+
+  if(!user) {
+    student.classList.add("hidden");
+    admin.classList.add("hidden");
+    document.getElementById("authButton").classList.remove("hidden");
+    document.getElementById("logoutButton").classList.add("hidden");
+    return;
+  }
+
+  document.getElementById("authButton").classList.add("hidden");
+  document.getElementById("logoutButton").classList.remove("hidden");
+  document.getElementById("studentName").textContent =
+    user.displayName || user.email;
+
+  student.classList.remove("hidden");
+  admin.classList.add("hidden");
+
+  try {
+    const adminDoc = await getDoc(doc(db,"admins",user.uid));
+
+    if(adminDoc.exists() && adminDoc.data().enabled === true) {
+      admin.classList.remove("hidden");
+      await loadAdminDictations();
+    }
+  } catch(error) {
+    console.error("Admin check:",error);
+  }
+
+  await loadDictations();
 });
 
-onAuthStateChanged(auth,async user=>{
- currentUser=user;
- isAdmin=false;
- hideDashboards();
- $("authButton").textContent=user?"Log out":"Log in";
- if(!user){
-  $("authButton").onclick=openAuth;
-  return;
- }
- $("authButton").onclick=logout;
- closeAuth();
- $("dashboardName").textContent=user.displayName||user.email||"Student";
- $("studentDashboard").style.display="block";
- $("studentNav").style.display="inline";
- await loadCourses();
- isAdmin=await checkAdmin(user);
- if(isAdmin){
-  $("adminDashboard").style.display="block";
-  await loadAdminCourses();
- }
-});
+window.loadDictations = async function() {
+  const list = document.getElementById("dictationList");
+  list.textContent = "Loading dictations...";
+
+  try {
+    const snapshot = await getDocs(collection(db,"dictations"));
+    list.innerHTML = "";
+
+    let count = 0;
+
+    snapshot.forEach((item) => {
+      const data = item.data();
+
+      if(data.enabled !== true) return;
+
+      count++;
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("h3");
+      title.textContent = data.title || "Untitled Dictation";
+
+      const language = document.createElement("p");
+      language.textContent = "Language: " + (data.language || "English");
+
+      const button = document.createElement("button");
+      button.textContent = "Start Dictation";
+      button.addEventListener("click",() => {
+        startPractice(item.id,data);
+      });
+
+      card.append(title,language,button);
+      list.appendChild(card);
+    });
+
+    if(count === 0) {
+      list.textContent = "No published dictations available yet.";
+    }
+
+  } catch(error) {
+    list.textContent = "Could not load dictations: " + error.message;
+  }
+};
+
+function startPractice(id,data) {
+  currentDictationId = id;
+  currentPassage = data.passage || "";
+
+  document.getElementById("practiceTitle").textContent =
+    data.title || "Dictation Practice";
+
+  document.getElementById("studentAnswer").value = "";
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("practiceCard").classList.remove("hidden");
+
+  document.getElementById("practiceCard").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+window.playDictation = function() {
+  if(!currentPassage) {
+    alert("This dictation has no passage yet.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(currentPassage);
+  utterance.lang = "en-IN";
+  utterance.rate = 0.85;
+
+  speechSynthesis.speak(utterance);
+};
+
+window.stopDictation = function() {
+  speechSynthesis.cancel();
+};
+
+window.checkAccuracy = function() {
+  const answer = document.getElementById("studentAnswer").value.trim();
+
+  if(!answer) {
+    alert("Please type your transcription first.");
+    return;
+  }
+
+  const clean = text => text.toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu,"")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  const originalWords = clean(currentPassage);
+  const typedWords = clean(answer);
+
+  if(originalWords.length === 0) {
+    alert("The original dictation is empty.");
+    return;
+  }
+
+  let correct = 0;
+
+  for(let i=0;i<Math.min(originalWords.length,typedWords.length);i++) {
+    if(originalWords[i] === typedWords[i]) correct++;
+  }
+
+  const accuracy = Math.round((correct/originalWords.length)*100);
+  const missing = Math.max(0,originalWords.length-typedWords.length);
+  const extra = Math.max(0,typedWords.length-originalWords.length);
+
+  const result = document.getElementById("result");
+  result.classList.remove("hidden");
+
+  result.innerHTML = `
+    <h3>Your Practice Result</h3>
+    <p><strong>Accuracy:</strong> ${accuracy}%</p>
+    <p><strong>Correct word positions:</strong> ${correct}</p>
+    <p><strong>Original words:</strong> ${originalWords.length}</p>
+    <p><strong>Your words:</strong> ${typedWords.length}</p>
+    <p><strong>Missing words:</strong> ${missing}</p>
+    <p><strong>Extra words:</strong> ${extra}</p>
+    <p class="muted">This is a basic word-position score, not an official stenography examination score.</p>
+  `;
+};
+
+window.addDictation = async function() {
+  const title = document.getElementById("newTitle").value.trim();
+  const passage = document.getElementById("newPassage").value.trim();
+  const language = document.getElementById("newLanguage").value;
+
+  if(!title || !passage) {
+    message("adminMessage","Please enter both title and passage.");
+    return;
+  }
+
+  try {
+    message("adminMessage","Publishing dictation...");
+
+    await addDoc(collection(db,"dictations"),{
+      title:title,
+      passage:passage,
+      language:language,
+      enabled:true,
+      createdAt:serverTimestamp()
+    });
+
+    document.getElementById("newTitle").value = "";
+    document.getElementById("newPassage").value = "";
+
+    message("adminMessage","Dictation published successfully!");
+
+    await loadDictations();
+    await loadAdminDictations();
+
+  } catch(error) {
+    message("adminMessage","Could not publish: " + error.message);
+  }
+};
+
+window.loadAdminDictations = async function() {
+  const list = document.getElementById("adminDictationList");
+  list.textContent = "Loading...";
+
+  try {
+    const snapshot = await getDocs(collection(db,"dictations"));
+    list.innerHTML = "";
+
+    if(snapshot.empty) {
+      list.textContent = "No dictations found.";
+      return;
+    }
+
+    snapshot.forEach(item => {
+      const data = item.data();
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("strong");
+      title.textContent = data.title || "Untitled";
+
+      const status = document.createElement("p");
+      status.textContent = data.enabled === true ? "Published" : "Disabled";
+
+      card.append(title,status);
+      list.appendChild(card);
+    });
+
+  } catch(error) {
+    list.textContent = "Could not load: " + error.message;
+  }
+};
 </script>
+
 </body>
 </html>
