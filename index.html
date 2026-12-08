@@ -174,14 +174,179 @@ onAuthStateChanged(auth, user => {
   const button = document.querySelector(".navlinks .btn.light");
   if (user) {
     button.textContent = "Log out";
-    button.onclick = async () => {
-      await signOut(auth);
-      location.reload();
-    };
-  } else {
-    button.textContent = "Log in";
-    button.onclick = window.openAuth;
+    bu<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stenowithsharma — Stenography Learning</title>
+<style>
+:root{--navy:#101d35;--blue:#2563eb;--sky:#eaf2ff;--ink:#17233b;--muted:#64748b;--line:#e2e8f0;--bg:#f7f9fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.top{background:var(--navy);color:#fff}.nav{max-width:1120px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:20px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:12px;background:#2563eb;display:grid;place-items:center;font-size:21px}.navlinks{display:flex;align-items:center;gap:20px}.nav a{color:#dbeafe;text-decoration:none;font-size:14px}.nav a:hover{color:white}.btn{border:0;border-radius:12px;background:var(--blue);color:#fff;padding:12px 17px;font-weight:700}.btn.light{background:white;color:var(--navy)}.btn.outline{background:transparent;border:1px solid #cbd5e1;color:var(--ink)}.wrap{max-width:1120px;margin:auto;padding:0 22px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center;padding:68px 0 74px}.eyebrow{color:#93c5fd;text-transform:uppercase;font-weight:800;letter-spacing:1.5px;font-size:12px}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.07;letter-spacing:-2px;margin:14px 0}.hero p{color:#cbd5e1;max-width:560px;font-size:18px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-art{background:linear-gradient(145deg,#1e3a66,#15243e);border:1px solid #344a6a;border-radius:28px;padding:26px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 60px #08152b55}.art-head{display:flex;justify-content:space-between;color:#dbeafe;font-size:13px}.soundwave{height:100px;display:flex;align-items:center;justify-content:center;gap:5px}.soundwave i{display:block;width:5px;border-radius:8px;background:#60a5fa;height:25px}.soundwave i:nth-child(3n){height:62px}.soundwave i:nth-child(4n){height:82px}.soundwave i:nth-child(5n){height:42px}.art-foot{background:#ffffff12;border:1px solid #ffffff20;border-radius:15px;padding:15px;color:white}.art-foot small{color:#bfdbfe}.section{padding:62px 0}.section.white{background:white}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.section h2{font-size:32px;letter-spacing:-1px;margin:0 0 6px}.sub{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 18px #0f172a08}.course-icon{width:46px;height:46px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:22px}.card h3{margin:14px 0 5px;font-size:19px}.card p{color:var(--muted);font-size:14px;margin:0 0 16px}.meta{display:flex;gap:12px;flex-wrap:wrap;color:#475569;font-size:13px;margin:15px 0}.price{font-size:24px;font-weight:800}.price small{font-size:13px;color:var(--muted);font-weight:500}.plan{background:var(--navy);color:white;border-radius:24px;padding:30px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}.plan p{color:#cbd5e1}.plan .price{font-size:38px}.features{display:flex;gap:16px;flex-wrap:wrap;color:#dbeafe;font-size:14px}.practice{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px}.audio{background:#eff6ff;border-radius:14px;padding:18px}.audio-row{display:flex;align-items:center;gap:12px}.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:white;font-size:19px}.progress{height:7px;background:#dbeafe;border-radius:10px;margin-top:15px;overflow:hidden}.progress span{display:block;width:35%;height:100%;background:var(--blue)}textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:12px;padding:14px;resize:vertical;outline-color:var(--blue)}.notice{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;padding:12px 14px;border-radius:12px;font-size:13px;margin-top:14px}.footer{background:#0b1528;color:#cbd5e1;padding:32px 0}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.lang{background:#ffffff16;color:white;border:1px solid #ffffff30;padding:8px 10px;border-radius:10px}.pill{display:inline-block;border-radius:99px;background:#dbeafe;color:#1d4ed8;padding:4px 10px;font-size:12px;font-weight:800}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#10213c;color:white;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #0003;display:none;z-index:5}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:48px 0}.grid{grid-template-columns:1fr 1fr}.practice{grid-template-columns:1fr}.navlinks a{display:none}.plan{grid-template-columns:1fr}.hero-art{min-height:250px}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.section{padding:45px 0}.section-head{display:block}.section-head .pill{margin-top:10px}.nav{padding:13px 16px}.wrap{padding:0 16px}.hero h1{letter-spacing:-1.2px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <nav class="nav">
+  <div class="brand"><span class="logo">✍</span> Stenowithsharma</div>
+  <div class="navlinks"><a href="#courses" data-en="Courses" data-hi="कोर्स">Courses</a><a href="#practice" data-en="Practice" data-hi="अभ्यास">Practice</a><a href="#membership" data-en="Membership" data-hi="सदस्यता">Membership</a><button class="lang" id="langBtn">हिन्दी</button><button class="btn light" onclick="openAuth()">Log in</button></div>
+ </nav>
+ <div class="wrap hero">
+  <div><div class="eyebrow" data-en="Your stenography practice partner" data-hi="आपका स्टेनोग्राफी अभ्यास साथी">Your stenography practice partner</div>
+   <h1 data-en="Build your speed. Strengthen your skills." data-hi="अपनी गति बढ़ाएँ। अपने कौशल को मज़बूत बनाएँ।">Build your speed. Strengthen your skills.</h1>
+   <p data-en="Structured English dictations, focused typing practice and progress tracking — all in one place." data-hi="व्यवस्थित अंग्रेज़ी डिक्टेशन, केंद्रित टाइपिंग अभ्यास और प्रगति ट्रैकिंग — सब एक ही जगह।">Structured English dictations, focused typing practice and progress tracking — all in one place.</p>
+   <div class="hero-actions"><a class="btn" href="#membership" style="text-decoration:none" data-en="View membership" data-hi="सदस्यता देखें">View membership</a><a class="btn outline" href="#courses" style="text-decoration:none;background:transparent;border-color:#64748b;color:white" data-en="Explore courses" data-hi="कोर्स देखें">Explore courses</a></div>
+  </div>
+  <div class="hero-art"><div class="art-head"><span>🎧 DICTATION STUDIO</span><span class="pill">ENGLISH</span></div><div class="soundwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-foot"><strong>Daily practice. Steady progress.</strong><br><small>Listen · Type · Review · Improve</small></div></div>
+ </div>
+</header>
+<main>
+ <section class="section white" id="studentDashboard" style="display:none">
+  <div class="wrap">
+    <h2>Student Dashboard</h2>
+    <p>Welcome, <strong id="dashboardName">Student</strong>!</p>
+    <p>Your Stenowithsharma learning space.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="course-icon">🎧</div>
+        <h3>My Courses</h3>
+        <p>Access your stenography learning courses.</p>
+      </article>
+
+      <article class="card">
+        <div class="course-icon">⌨️</div>
+        <h3>Dictation Practice</h3>
+        <p>Improve your English dictation skills.</p>
+        <a href="#practice" class="btn">Start Practice</a>
+      </article>
+
+      <article class="card">
+        <div class="course-icon">📊</div>
+        <h3>My Progress</h3>
+        <p>Your practice progress will appear here.</p>
+      </article>
+    </div>
+  </div>
+ </section>
+ <section class="section white" id="courses"><div class="wrap">
+  <div class="section-head"><div><h2 data-en="Choose your learning path" data-hi="अपनी सीखने की राह चुनें">Choose your learning path</h2><p class="sub" data-en="Membership gives you access to the courses included in your plan." data-hi="सदस्यता से आपको अपने प्लान में शामिल कोर्स का एक्सेस मिलेगा।">Membership gives you access to the courses included in your plan.</p></div><span class="pill">PAID MEMBERS ONLY</span></div>
+  <div class="grid">
+   <article class="card"><div class="course-icon">🎧</div><h3 data-en="English Dictation Foundation" data-hi="अंग्रेज़ी डिक्टेशन की शुरुआत">English Dictation Foundation</h3><p data-en="Build confidence with guided dictations and foundational practice." data-hi="निर्देशित डिक्टेशन और बुनियादी अभ्यास से आत्मविश्वास बढ़ाएँ।">Build confidence with guided dictations and foundational practice.</p><div class="meta"><span>● Beginner</span><span>● Audio lessons</span></div><strong data-en="Included in membership" data-hi="सदस्यता में शामिल">Included in membership</strong></article>
+   <article class="card"><div class="course-icon">⚡</div><h3 data-en="Speed Building Practice" data-hi="गति बढ़ाने का अभ्यास">Speed Building Practice</h3><p data-en="Progress through carefully organised English dictations at different speeds." data-hi="अलग-अलग गति के व्यवस्थित अंग्रेज़ी डिक्टेशन के साथ आगे बढ़ें।">Progress through carefully organised English dictations at different speeds.</p><div class="meta"><span>● Intermediate</span><span>● Timed practice</span></div><strong data-en="Included in membership" data-hi="सदस्यता में शामिल">Included in membership</strong></article>
+   <article class="card"><div class="course-icon">🏆</div><h3 data-en="Exam Practice Series" data-hi="परीक्षा अभ्यास श्रृंखला">Exam Practice Series</h3><p data-en="Prepare with mock dictations, typing tasks and review sessions." data-hi="मॉक डिक्टेशन, टाइपिंग कार्य और समीक्षा सत्रों से तैयारी करें।">Prepare with mock dictations, typing tasks and review sessions.</p><div class="meta"><span>● Exam focused</span><span>● Mock tests</span></div><strong data-en="Included in membership" data-hi="सदस्यता में शामिल">Included in membership</strong></article>
+  </div>
+ </div></section>
+ <section class="section" id="membership"><div class="wrap"><div class="plan"><div><span class="eyebrow" data-en="One simple membership" data-hi="एक आसान सदस्यता">One simple membership</span><h2 data-en="Learn with a monthly pass" data-hi="मासिक पास के साथ सीखें">Learn with a monthly pass</h2><p data-en="Unlock the paid learning library while your subscription is active. Get access to the paid learning library for ₹200 per month while your subscription is active." data-hi="सदस्यता सक्रिय रहने तक पेड लर्निंग लाइब्रेरी का उपयोग करें। लॉन्च से पहले अंतिम कीमत और प्लान की सीमाएँ तय की जा सकती हैं।">Unlock the paid learning library while your subscription is active. Get access to the paid learning library for ₹200 per month while your subscription is active.</p><div class="features"><span>✓ English dictations</span><span>✓ Practice tests</span><span>✓ Progress history</span></div></div><div><div class="price">₹200 <small>/ month</small></div><button class="btn light" onclick="notify('Subscription checkout will be enabled after payment setup.') " data-en="Subscribe soon" data-hi="जल्द सदस्यता लें">Subscribe soon</button></div></div><p class="sub" style="font-size:13px;margin-top:12px" data-en="₹200/month membership preview. No payment is collected on this demo website." data-hi="डेमो कीमत का स्थान — इस प्रीव्यू में कोई भुगतान नहीं लिया जाता।">₹200/month membership preview. No payment is collected on this demo website.</p></div></section>
+ <section class="section white" id="practice"><div class="wrap"><div class="section-head"><div><h2 data-en="Try the dictation workspace" data-hi="डिक्टेशन वर्कस्पेस आज़माएँ">Try the dictation workspace</h2><p class="sub" data-en="A sample interface preview. Real course audio and scoring will be connected in the next build stage." data-hi="यह नमूना इंटरफ़ेस है। असली कोर्स ऑडियो और स्कोरिंग अगले चरण में जोड़े जाएँगे।">A sample interface preview. Real course audio and scoring will be connected in the next build stage.</p></div></div>
+ <div class="practice"><div class="panel"><span class="pill">SAMPLE DICTATION</span><h3>Practice 01 · 80 WPM</h3><p class="sub">English · Foundation level</p><div class="audio"><div class="audio-row"><button class="play" onclick="notify('Sample audio player will be connected when dictation files are uploaded.')">▶</button><div><strong>English practice dictation</strong><br><small class="sub">Audio file not uploaded yet</small></div></div><div class="progress"><span></span></div><small class="sub">00:00 / --:--</small></div><div class="notice">This is a visual demo. Audio playback requires an uploaded dictation file.</div></div>
+ <div class="panel"><h3 data-en="Your transcription" data-hi="आपका ट्रांसक्रिप्शन">Your transcription</h3><p class="sub" data-en="Type what you hear in the box below." data-hi="नीचे दिए गए बॉक्स में सुनकर लिखें।">Type what you hear in the box below.</p><textarea id="answer" placeholder="Start typing your transcription here..."></textarea><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap"><small class="sub"><span id="words">0</span> words</small><button class="btn" onclick="notify('Your practice text is only a local demo; sign-in and saving will be added later.') " data-en="Submit practice" data-hi="अभ्यास जमा करें">Submit practice</button></div></div></div>
+ </div></section>
+</main>
+<footer class="footer"><div class="wrap footer-row"><div><strong>Stenowithsharma</strong><br><small>Learn · Practise · Progress</small></div><small>© 2026 Stenowithsharma. All rights reserved.</small></div></footer>
+<div id="authModal" style="display:none;position:fixed;inset:0;background:#0009;z-index:20;place-items:center;padding:20px">
+  <div style="background:white;padding:25px;border-radius:18px;width:100%;max-width:400px">
+    <h2 id="authTitle">Student Login</h2>
+    <input id="studentName" placeholder="Your name" style="display:none;width:100%;padding:12px;margin:8px 0">
+    <input id="studentEmail" type="email" placeholder="Email address" style="width:100%;padding:12px;margin:8px 0">
+    <input id="studentPassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0">
+    <p id="authMessage"></p>
+    <button class="btn" id="authAction" style="width:100%">Log in</button>
+    <p><a href="#" id="toggleAuth">Create an account</a></p>
+    <p><a href="#" id="resetPassword">Forgot password?</a></p>
+    <button class="btn outline" onclick="closeAuth()">Close</button>
+  </div>
+</div>
+ <div class="toast" id="toast"></div>
+<script>
+let hindi=false;const langBtn=document.getElementById('langBtn');
+langBtn.addEventListener('click',()=>{hindi=!hindi;document.documentElement.lang=hindi?'hi':'en';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=hindi?el.dataset.hi:el.dataset.en);langBtn.textContent=hindi?'English':'हिन्दी';});
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3200)}
+document.getElementById('answer').addEventListener('input',e=>{const s=e.target.value.trim();document.getElementById('words').textContent=s?s.split(/\s+/).length:0});
+</script>
+ <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  updateProfile,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC8UleWBjZnU0uLMOljrSY5Cv7ynXC5a5E",
+  authDomain: "stenowithsharma.firebaseapp.com",
+  projectId: "stenowithsharma",
+  storageBucket: "stenowithsharma.firebasestorage.app",
+  messagingSenderId: "87483166711",
+  appId: "1:87483166711:web:06647818596df9c79388f2",
+  measurementId: "G-0LYXD8DNT5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+let registering = false;
+
+window.openAuth = () => {
+  document.getElementById("authModal").style.display = "grid";
+};
+
+window.closeAuth = () => {
+  document.getElementById("authModal").style.display = "none";
+};
+
+document.getElementById("toggleAuth").onclick = e => {
+  e.preventDefault();
+  registering = !registering;
+  document.getElementById("authTitle").textContent = registering ? "Create Student Account" : "Student Login";
+  document.getElementById("studentName").style.display = registering ? "block" : "none";
+  document.getElementById("authAction").textContent = registering ? "Register" : "Log in";
+  document.getElementById("toggleAuth").textContent = registering ? "Already have an account? Log in" : "Create an account";
+};
+
+document.getElementById("authAction").onclick = async () => {
+  const email = document.getElementById("studentEmail").value.trim();
+  const password = document.getElementById("studentPassword").value;
+  const name = document.getElementById("studentName").value.trim();
+  const message = document.getElementById("authMessage");
+
+  try {
+    if (registering) {
+      if (!name) throw new Error("Please enter your name.");
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(result.user, { displayName: name });
+      message.textContent = "Account created successfully!";
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+      message.textContent = "Login successful!";
+    }
+  } catch (error) {
+    message.textContent = error.message;
   }
-});
- </script>
-</body></html>
+};
+
+document.getElementById("resetPassword").onclick = async e => {
+  e.preventDefault();
+  const email = document.getElementById("studentEmail").value.trim();
+  if (!email) {
+    document.getElementById("authMessage").textContent = "Enter your email first.";
+    return;
+  }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    document.getElementById("authMessage").textContent = "Password reset email sent.";
+  } catch (error) {
+    document.getElementById("authMessage").textContent = error.message;
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  const button = document.querySelector(".navlinks .btn.light");
+  if (user) {
+    button.textContent = "Log out" 
